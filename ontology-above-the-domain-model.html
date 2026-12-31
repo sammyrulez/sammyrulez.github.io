@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+		<title>Sam Reghenzi Homepage &mdash; The Ontology Above the Domain Model</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Domain-Driven Design taught us to model the business in code. Agents can&#39;t reliably read that code. Why an ontology is not a replacement for your domain model, but the explicit, shared layer that..." />
+		<meta property="og:site_name" content="Sam Reghenzi Homepage" />
+		<meta property="og:locale" content="en" />
+		<meta property="og:type" content="article" />
+		<meta property="og:title" content="The Ontology Above the Domain Model" />
+		<meta property="og:description" content="Domain-Driven Design taught us to model the business in code. Agents can&#39;t reliably read that code. Why an ontology is not a replacement for your domain model, but the explicit, shared layer that..." />
+		<meta property="og:url" content="https://blog.r6i.it/ontology-above-the-domain-model.html" />
+		<meta property="og:image" content="https://blog.r6i.it/images/social/ontology-above-the-domain-model.png" />
+		<meta property="og:image:alt" content="The Ontology Above the Domain Model" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content="The Ontology Above the Domain Model" />
+		<meta name="twitter:description" content="Domain-Driven Design taught us to model the business in code. Agents can&#39;t reliably read that code. Why an ontology is not a replacement for your domain model, but the explicit, shared layer that..." />
+		<meta name="twitter:image" content="https://blog.r6i.it/images/social/ontology-above-the-domain-model.png" />
+<meta property="article:published_time" content="2026-12-16T00:00:00+01:00" /><meta property="article:author" content="Sam Reghenzi" />		<link rel="canonical" href="https://blog.r6i.it/ontology-above-the-domain-model.html" />
+		<link rel="profile" href="https://gmpg.org/xfn/11" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" />
+		<link rel="stylesheet" type="text/css" href="https://blog.r6i.it/theme/css/style.css" />
+		<link rel="stylesheet" type="text/css" href="https://blog.r6i.it/theme/css/pygment.css" />
+		<link rel="icon" href="https://blog.r6i.it/theme/images/favicon.ico" sizes="any" />
+		<link rel="icon" type="image/png" sizes="32x32" href="https://blog.r6i.it/theme/images/favicon-32x32.png" />
+		<link rel="apple-touch-icon" href="https://blog.r6i.it/theme/images/apple-touch-icon.png" />
+		<link rel="alternate" type="application/atom+xml"
+			title="Sam Reghenzi Homepage — Atom Feed"
+			href="https://blog.r6i.it/feeds/all.atom.xml" />
+		<link rel="alternate" type="application/rss+xml"
+			title="Sam Reghenzi Homepage — RSS Feed"
+			href="https://blog.r6i.it/feeds/all.rss.xml" />
+</head>
+
+<body>
+	<header class="site-header">
+		<div class="site-header-inner">
+			<a class="site-logo" href="https://blog.r6i.it/"><span class="site-logo-dot"></span>Sam Reghenzi</a>
+			<nav class="site-nav" aria-label="Main navigation">
+						<a href="https://blog.r6i.it/category/ai.html" class="active">AI</a>
+						<a href="https://blog.r6i.it/category/blog.html">blog</a>
+						<a href="https://github.com/sammyrulez" rel="noopener noreferrer">Github</a>
+						<a href="https://www.linkedin.com/in/sammyrulez/" rel="noopener noreferrer">LinkedIn</a>
+			</nav>
+		</div>
+	</header>
+
+	<main class="page-main">
+
+<div class="article-hero">
+	<div class="article-hero-inner">
+		<a class="backlink" href="https://blog.r6i.it/">&larr; Archive</a>
+		<div class="article-hero-head">
+			<div class="article-meta">
+				<a class="article-cat" href="https://blog.r6i.it/category/ai.html" title="View all posts in AI">AI</a>
+				<span>Wed 16 December 2026</span>
+<span>By <a href="https://blog.r6i.it/author/sam-reghenzi.html">Sam Reghenzi</a></span>			</div>
+			<h1 class="article-title">The Ontology Above the Domain Model</h1>
+			<p class="article-lede">Domain-Driven Design taught us to model the business in code. Agents can't reliably read that code. Why an ontology is not a replacement for your domain model, but the explicit, shared layer that sits above it.</p>
+		</div>
+	</div>
+</div>
+
+<div class="article-wrap">
+	<div class="article-grid">
+		<article>
+			<div class="entry-content">
+				<p>A while ago I worked on modernizing a decades-old system: nightly batch jobs, transactional programs nobody dares to touch, data layouts older than some of the people maintaining them.</p>
+<p>The domain knowledge wasn't missing. Every business rule the company had ever decided on — who can be refunded, which customer gets which discount — was encoded in that code and executed faithfully for thirty years. The problem was that <em>the code was the only place it existed</em>. To ask the system a question about its own domain, you had to read the code. And the people who could read it were retiring.</p>
+<p>The obvious answer is a rewrite with a proper domain model. I've given that answer many times. But a clean DDD rewrite would have produced a much better codebase and left the knowledge exactly where it was: inside the code, better organized, still readable only by someone who reads code.</p>
+<p>Instead we extracted the domain into an explicit <strong>ontology</strong>, owned by the client, and made <em>that</em> the asset. It will outlive both the legacy code and the code that replaces it. Domain models and ontologies, I learned, are not competitors. The ontology sits <em>above</em> the domain model.</p>
+<h2>What DDD gives us, and where it stops</h2>
+<p>Domain-Driven Design got a lot right. The <strong>ubiquitous language</strong>: developers and domain experts use the same words, verbatim in the code. <strong>Bounded contexts</strong>: "Customer" in billing and in support are different concepts, and forcing them into one model produces a monster. Inside each context, the type hierarchy most developers think of as a "taxonomy": <code>ExpressShipment</code> is a <code>Shipment</code>, nested like folders.</p>
+<p>And <strong>aggregates</strong> with their <strong>invariants</strong>. Here is a refund rule in a well-designed aggregate:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="n">Refund</span><span class="w"> </span><span class="nf">refund</span><span class="p">(</span><span class="n">Money</span><span class="w"> </span><span class="n">amount</span><span class="p">,</span><span class="w"> </span><span class="n">PartyId</span><span class="w"> </span><span class="n">recipient</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">refunds</span><span class="p">.</span><span class="na">isEmpty</span><span class="p">())</span>
+<span class="w">        </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">DomainException</span><span class="p">(</span><span class="s">&quot;order already refunded&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">recipient</span><span class="p">.</span><span class="na">equals</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="na">buyerId</span><span class="p">))</span>
+<span class="w">        </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">DomainException</span><span class="p">(</span><span class="s">&quot;refund must go to the buyer&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="c1">// ...</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>This is good code: one place, named after the business concept, impossible to bypass. But notice <em>where</em> the knowledge lives: <code>if</code> statements inside a method, inside a class, inside one bounded context, inside one repository. The ubiquitous language lives in people's heads and in a wiki glossary nobody updates. Relationships between concepts are implicit in field types; the link between this context's "Customer" and support's lives in an anti-corruption layer — more code.</p>
+<p>None of this is a flaw. DDD is a discipline for <em>building software</em>, and code is the right place for a model whose job is to execute. DDD also refuses, rightly, a single enterprise-wide model — the obvious objection to an ontology shared across contexts. I'll come back to it.</p>
+<p>The limit is simply this: <strong>the domain model is implicit, fragmented by context, and only legible through code</strong>. To be usable outside the code, that knowledge needs a second home, next to the code rather than instead of it.</p>
+<h2>What an ontology adds</h2>
+<p>The classic definition, from the knowledge-engineering world of the nineties, is <em>a formal, explicit specification of a shared conceptualization</em>. Most of those words describe something a domain model in code is not.</p>
+<p><em>Explicit</em> and <em>shared</em>: it lives outside any codebase, readable by any system. <em>Formal</em> needs care, because code is formal too. But code is precise enough to <em>execute</em>; an ontology is precise enough to <em>reason with</em>: a machine can derive facts nobody wrote down and spot contradictions, without running anything. A domain model executes rules inside one context; an ontology states what concepts mean across contexts, so anyone — a domain expert, another system, an agent — can check a claim about the domain against that meaning. And it is not a domain model re-exported for prompts: the idea predates LLMs by decades.</p>
+<p>The first thing it adds is named relationships, outside the code. A taxonomy is only the <em>is-a</em> backbone, the way a folder knows what it contains; an ontology contains that hierarchy but is not the hierarchy. It also knows that a <em>Refund</em> <code>refunds</code> an <em>Order</em>, that it is <code>paidTo</code> a <em>Customer</em>, that an <em>Order</em> is <code>placedBy</code> a <em>Customer</em>. The verbs become first-class. And outside any bounded context, they can say what DDD keeps in anti-corruption layers: that billing's <em>Account Holder</em> and support's <em>Requester</em> are the same kind of thing.</p>
+<p>That answers the enterprise-model objection. The bounded contexts and their separate implementation models stay. What the ontology unifies is the <em>meaning</em>: the shared concepts each context's ubiquitous language maps to.</p>
+<p><a href="images/ontology-above-ddd.png" title="Click to enlarge"><img src="images/ontology-above-ddd.png" alt="The ontology as an explicit, shared layer above the bounded contexts, read by agents and applications" width="520"></a></p>
+<p>Named relationships alone are a vocabulary; the second addition, and what makes them worth formalizing, is reasoning. Frank Coyle, in a recent Berkeley talk on why agentic systems need ontologies, puts it simply: if <em>teaches</em> always connects a teacher to a student, then from "Bob teaches Scooter" a machine can conclude that Bob is a teacher and Scooter a student, without anyone writing it down.</p>
+<p>Here is the refund rule again, this time as a statement about the domain rather than a check inside a method. A fragment, in Turtle, the plain-text format for this kind of graph:</p>
+<div class="highlight"><pre><span></span><code><span class="p">:</span><span class="nt">SupportAgent</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">disjointWith</span> <span class="p">:</span><span class="nt">Customer</span> <span class="p">.</span>
+<span class="p">:</span><span class="nt">refunds</span>  <span class="nn">rdfs</span><span class="p">:</span><span class="nt">domain</span> <span class="p">:</span><span class="nt">Refund</span> <span class="p">;</span> <span class="nn">rdfs</span><span class="p">:</span><span class="nt">range</span> <span class="p">:</span><span class="nt">Order</span> <span class="p">.</span>
+<span class="p">:</span><span class="nt">paidTo</span>   <span class="nn">rdfs</span><span class="p">:</span><span class="nt">domain</span> <span class="p">:</span><span class="nt">Refund</span> <span class="p">;</span> <span class="nn">rdfs</span><span class="p">:</span><span class="nt">range</span> <span class="p">:</span><span class="nt">Customer</span> <span class="p">.</span>
+
+<span class="p">:</span><span class="nt">OrderShape</span> <span class="nn">sh</span><span class="p">:</span><span class="nt">targetClass</span> <span class="p">:</span><span class="nt">Order</span> <span class="p">;</span>
+    <span class="nn">sh</span><span class="p">:</span><span class="nt">property</span> <span class="p">[</span> <span class="nn">sh</span><span class="p">:</span><span class="nt">path</span> <span class="p">[</span> <span class="nn">sh</span><span class="p">:</span><span class="nt">inversePath</span> <span class="p">:</span><span class="nt">refunds</span> <span class="p">]</span> <span class="p">;</span> <span class="nn">sh</span><span class="p">:</span><span class="nt">maxCount</span> <span class="mi">1</span> <span class="p">]</span> <span class="p">;</span>
+    <span class="nn">sh</span><span class="p">:</span><span class="nt">property</span> <span class="p">[</span> <span class="nn">sh</span><span class="p">:</span><span class="nt">path</span> <span class="p">:</span><span class="nt">status</span> <span class="p">;</span> <span class="nn">sh</span><span class="p">:</span><span class="nt">in</span> <span class="p">(</span> <span class="s">&quot;paid&quot;</span> <span class="s">&quot;shipped&quot;</span> <span class="s">&quot;refunded&quot;</span> <span class="p">)</span> <span class="p">]</span> <span class="p">.</span>
+</code></pre></div>
+
+<p>You don't need to read the syntax to get the point. The first lines say what things <em>are</em>: refunds refund orders and are paid to customers, and a support agent is not a customer, so a refund paid to the support desk is a contradiction a machine can spot on its own. The last lines say what valid data <em>looks like</em>: at most one refund per order, and one of three statuses, not "probably shipped". The rule that the money goes back to whoever placed the order takes a few more lines.</p>
+<p>None of it runs. It is a graph, not a program, and any service, reasoner or agent can load it without reading a line of the code that implements it. In the aggregate the rule <em>is</em> the code; here the rule is simply stated.</p>
+<p>So the rule is now written twice, which sounds like a mistake. It isn't, because the two copies play different roles. The ontology is where the rule is <em>defined</em>: what domain experts review and tests trace back to. The aggregate is where it is <em>enforced</em>, inside the transaction, as DDD prescribes. When they disagree, the code has the bug.</p>
+<p>In the legacy project that authority had to be earned. While we were extracting the ontology, thirty years of execution were the reference, and when the two disagreed it was the ontology that was wrong. Only after the domain experts signed off did it take over, and the old code became just another implementation waiting to be retired.</p>
+<p>Relationships and rules still only describe the domain. The third addition is making it operational. Palantir built its Foundry platform on that, and their documentation puts it bluntly: <em>"The Ontology represents the decisions in an enterprise, not simply the data."</em> Next to objects and links, their ontology defines <em>action types</em>: <em>"a single transaction that changes the properties of one or more objects, based on a user-defined logic"</em>, with parameters, permissions and side effects.</p>
+<p>An action type is the contract of a DDD command lifted out of the code: "refund this order", with its parameters, preconditions and permissions. The handler can still be the aggregate method above; only the declaration moves up, so a human in a dashboard and an agent in a loop come in through the same door.</p>
+<h2>Why agents need this layer</h2>
+<p>For decades the only readers of the domain were programs and the people who wrote them. Agents are a third kind of reader. An agent can read your code, at enormous cost, one file at a time, re-deriving the domain from method names and getting it subtly wrong in plausible ways. What it uses reliably is what you expose: tools, schemas, context. A domain model buried in code exposes nothing. The agent has to guess that "client", "customer", "account holder" and "requester" are related; guess which status values exist; guess that a second refund is a problem. LLMs are very good at guessing. That is precisely the issue.</p>
+<p>An ontology gives the agent the map: entities, relationships, valid states, available actions and who may take them. What the map is for depends on the agent. Some agents <em>run</em> the business: they take a request, choose an action, change an order. Others <em>build</em> the system: they read, migrate, generate and test the software. For the first the ontology is a guard; for the second, a source.</p>
+<p>As a guard, it lets <em>you</em> check the agent's work against the map before anything happens. Coyle sketches an ordinary agent loop: call the model, run the tool it asks for, validate the result before accepting it. His slogan: <em>Pydantic at the door, ontology at the ledger</em>. Types are checked on the way in, meaning before anything is written down. A second refund, a payout to the support desk, an invented status — hard to prevent in a prompt, trivial to catch against an ontology. If the check fails, the loop goes back to the model, or to a human. The agent proposes; the ontology disposes.</p>
+<p>This is what putting LLMs around the business logic, rather than in place of it, means in practice. The rules stay deterministic, enforced the same way for a batch job, a web form or a model. The model brings what it's good at — understanding a messy request, choosing an action, explaining the result — and the ontology brings a definition of the domain that doesn't change with how you phrase the question.</p>
+<p>As a source, it is the role the ontology played in the legacy project. The migration agents stopped reading source code to answer domain questions and queried the extracted knowledge instead: cheaper, faster and reviewable by domain experts. Generated code and tests traced back to the same rules, so "is the new system equivalent to the old one" became a question about rule coverage instead of a leap of faith. And the next agent or system starts from the map, not from the code.</p>
+<h2>The model was always the asset</h2>
+<p>The lesson of that project was not really about legacy systems. It was about where we keep the most valuable thing we produce.</p>
+<p>We have always treated the domain model as a by-product of software. We invested enormously in it — workshops, event storming, arguments over an aggregate's name — then stored the result where only programs and programmers could read it.</p>
+<p>Domain-Driven Design is still the right way to build the software. Keep the bounded contexts, the aggregates, the invariants in the code where they execute. Just stop treating the code as the place where rules are <em>defined</em>. Their meaning deserves to live above it: explicit, shared, formal enough to reason with, and owned by the business rather than by whichever codebase implements it this decade.</p>
+<p>Agents didn't create that need. They just made it impossible to ignore.</p>
+<hr>
+<p><em>Sources: Frank Coyle, <a href="https://www.youtube.com/watch?v=Sir59K8ZDPU">"Why Agentic Systems Need Ontologies"</a> (UC Berkeley); Palantir Foundry documentation on the <a href="https://www.palantir.com/docs/foundry/ontology/why-ontology/">Ontology</a> and <a href="https://www.palantir.com/docs/foundry/action-types/overview/">action types</a>.</em></p>
+			</div>
+
+			<div class="article-tags">
+				<span class="label">Tagged</span>
+<a href="https://blog.r6i.it/tag/agents.html" rel="tag">#agents</a><a href="https://blog.r6i.it/tag/ddd.html" rel="tag">#ddd</a><a href="https://blog.r6i.it/tag/domain-driven-design.html" rel="tag">#domain-driven-design</a><a href="https://blog.r6i.it/tag/knowledge-graph.html" rel="tag">#knowledge-graph</a><a href="https://blog.r6i.it/tag/legacy-modernization.html" rel="tag">#legacy-modernization</a><a href="https://blog.r6i.it/tag/llm.html" rel="tag">#llm</a><a href="https://blog.r6i.it/tag/ontology.html" rel="tag">#ontology</a>			</div>
+
+		</article>
+
+		<aside class="article-toc" id="article-toc" hidden>
+			<p class="label">Contents</p>
+			<nav id="article-toc-nav"></nav>
+		</aside>
+	</div>
+</div>
+
+<script>
+(function () {
+	var headings = document.querySelectorAll('.entry-content h2');
+	if (headings.length < 2) return;
+	var nav = document.getElementById('article-toc-nav');
+	headings.forEach(function (h, i) {
+		if (!h.id) {
+			h.id = h.textContent.trim().toLowerCase()
+				.replace(/[^\w\s-]/g, '').replace(/\s+/g, '-') || 's' + (i + 1);
+		}
+		var a = document.createElement('a');
+		a.href = '#' + h.id;
+		a.textContent = h.textContent;
+		nav.appendChild(a);
+	});
+	document.getElementById('article-toc').hidden = false;
+})();
+</script>
+	</main>
+
+	<footer class="site-footer">
+		<div class="site-footer-inner">
+			<span class="footer-name">Sam Reghenzi</span>
+			<span class="footer-note">blog.r6i.it — powered by <a href="http://getpelican.com">Pelican</a></span>
+		</div>
+	</footer>
+</body>
+</html>
